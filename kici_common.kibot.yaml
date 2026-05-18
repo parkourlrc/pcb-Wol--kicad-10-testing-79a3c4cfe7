@@ -1,0 +1,23 @@
+global:
+  restore_project: true
+
+preflight:
+  set_text_variables:
+    - name: 'VCS_PCB_DATE'
+      command: 'date -d @$(git log -1 --format="%at" "${KIBOT_PCB_NAME}") -Idate || echo "No Git"'
+    - name: 'VCS_PCB_TIMEDATE'
+      command: 'date -d @$(git log -1 --format="%at" "${KIBOT_PCB_NAME}") +"%Y/%m/%d" || echo "No Git"'
+    - name: 'VCS_PCB_HASH'
+      command: 'git log -1 --format="%h" "${KIBOT_PCB_NAME}" || echo "No Git"'
+      before: ''
+      after: ''
+    - name: 'VCS_SCH_TIMEDATE'
+      command: 'date -d @$(git log -1 --format="%at" "${KIBOT_SCH_NAME}") +"%Y/%m/%d" || echo "No Git"'
+    - name: 'VCS_SCH_HASH'
+      command: 'git log -1 --format="%h" "${KIBOT_SCH_NAME}" || echo "No Git"'
+      before: ''
+      after: ''
+    - name: 'VCS_TAG'
+      command: 'git describe --always --tags || echo "No Git"'
+    - name: 'SHEETPATH' # Hack to avoid W082 Unknown sheetpath
+      text: ''

@@ -1,0 +1,11 @@
+fp-info-cache
+*-backups/
+*.log
+production/
+*.kicad_prl
+.idea/
+*.bak
+*.lck
+*.*-bak
+output/
+/outputs/
